@@ -111,21 +111,11 @@ const Hero = () => {
   useEffect(() => {
     const back = document.querySelector(".bg-back");
     const front = document.querySelector(".bg-front");
-  
-    // Step 1: Put new image on front layer
-    front.style.backgroundImage = `url(${current.bg})`;
-  
-    // Step 2: Reset animation
-    front.classList.remove("fade-in");
-  
-    // 🔥 Force reflow to guarantee transition ALWAYS fires
-    void front.offsetWidth;
-  
-    // Step 3: Trigger animation
-    front.classList.add("fade-in");
-  
-    // Step 4: After fade completes → update back layer
-    const timeout = setTimeout(() => {
+      front.style.backgroundImage = `url(${current.bg})`;
+      front.classList.remove("fade-in");
+      void front.offsetWidth;
+      front.classList.add("fade-in");
+      const timeout = setTimeout(() => {
       back.style.backgroundImage = front.style.backgroundImage;
       front.classList.remove("fade-in");
     }, 900);
@@ -133,17 +123,13 @@ const Hero = () => {
     return () => clearTimeout(timeout);
   }, [index]);
   
-  
-  
-  // PRELOAD ALL BACKGROUND IMAGES
-  useEffect(() => {
+    useEffect(() => {
     planets.forEach((p) => {
       const img = new Image();
       img.src = p.bg;
     });
   }, []);
 
-  // Background fade logic (two layers)
   const prevIndex = (index - 1 + planets.length) % planets.length;
 
   const nextPlanet = () => {
@@ -159,14 +145,11 @@ const Hero = () => {
   return (
     <div className="hero-container">
       
-      {/* 🔥 TWO-LAYER CROSSFADE BACKGROUND */}
       <div className="hero-bg-wrapper">
   <div className="hero-bg bg-back" />
   <div className="hero-bg bg-front" />
 </div>
 
-
-      {/* ---- Foreground ---- */}
       <div className="hero-content">
         <Navbar />
 
@@ -197,8 +180,6 @@ const Hero = () => {
     </motion.p>
   </AnimatePresence>
 </div>
-
-
         <div className="hero-center">
           <AnimatePresence mode="wait">
             <motion.div

@@ -15,7 +15,6 @@
     gap: 500px;
   }
   
-  /* left and right sections */
   .nav-left,
   .nav-right {
     display: flex;
@@ -24,7 +23,6 @@
     font-size: 1.2rem;
   }
   
-  /* brand in center */
   .brand {
     position: absolute;
     left: 50%;
@@ -35,7 +33,6 @@
     font-weight: 600;
   }
   
-  /* nav links */
   .nav-left li,
   .nav-right li {
     cursor: pointer;
